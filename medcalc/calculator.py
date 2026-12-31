@@ -2679,7 +2679,7 @@ def centor_score_modified(
     """
     try:
         # Calculate total Modified Centor/McIsaac score
-        if age<14:
+        if age < 15:
             age_group = 1
         elif age<=44:
             age_group = 0
