@@ -2362,6 +2362,7 @@ def framingham_risk_score(
             "smoker": 13.07543,
             "ln_age_ln_total_chol": -5.060998,
             "ln_age_smoker": -2.996945,
+            "ln_age_ln_age": 0,  # only the men's equation has this term
             "intercept": -146.5933061
         }
     }
@@ -2370,11 +2371,12 @@ def framingham_risk_score(
 
     
     # Validate gender input
-    if gender.lower() not in coefficients:
+    gender = gender.lower()
+    if gender not in coefficients:
         raise ValueError("Invalid gender. Please enter 'male' or 'female'.")
     
     # Select appropriate coefficients based on gender
-    coeff = coefficients[gender.lower()]
+    coeff = coefficients[gender]
     
     # Transform variables using logarithms
     ln_age = math.log(age)
