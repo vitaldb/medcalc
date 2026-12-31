@@ -4641,7 +4641,7 @@ def news2_score(
                 scores['spo2'] = 0
             elif spo2 >= 93 and not supplemental_o2:
                 scores['spo2'] = 0
-            elif spo2 <= 94 and supplemental_o2: scores['spo2'] = 2
+            elif spo2 <= 94 and supplemental_o2: scores['spo2'] = 1
             elif spo2 <= 96 and supplemental_o2: scores['spo2'] = 2
             else: scores['spo2'] = 3  # >=97 on O2
         else:
