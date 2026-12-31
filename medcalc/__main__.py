@@ -2260,7 +2260,7 @@ def meld_3(
     Returns:
     --------
     int
-        MELD 3.0 score, rounded to the nearest whole number.
+        MELD 3.0 score (6 to 40), rounded to the nearest whole number.
     """
     # Apply rules for minimum/maximum values
     bilirubin = max(bilirubin, 1.0)
@@ -2295,12 +2295,13 @@ def meld_3(
             9.09 * math.log(inr) +
             11.14 * math.log(creatinine) +
             1.85 * (3.5 - albumin) -
-            1.83 * (3.5 - albumin) -
             1.83 * (3.5 - albumin) * math.log(creatinine) +
             7.33
         )
 
-    return round(meld)
+    # OPTN Policy 9.1.D: nearest whole number, maximum 40. The inner round()
+    # drops floating-point noise, so that an exact half goes up.
+    return min(40, math.floor(round(meld, 6) + 0.5))
 
 @mcp.tool()
 def framingham_risk_score(
