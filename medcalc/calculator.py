@@ -3065,29 +3065,25 @@ def sofa_score(
         else:
             score += 4
 
-        # Cardiovascular
-        if map_mmHg >= 70 and dopamine == 0 and epinephrine == 0 and norepinephrine == 0 and not dobutamine:
-            score += 0
+        # Cardiovascular: the highest category that applies
+        if dopamine > 15 or epinephrine > 0.1 or norepinephrine > 0.1:
+            score += 4
+        elif dopamine > 5 or epinephrine > 0 or norepinephrine > 0:
+            score += 3
+        elif dopamine > 0 or dobutamine:
+            score += 2
         elif map_mmHg < 70:
             score += 1
-        elif dopamine <= 5 or dobutamine:
-            score += 2
-        elif dopamine > 5 or epinephrine <= 0.1 or norepinephrine <= 0.1:
-            score += 3
-        elif dopamine > 15 or epinephrine > 0.1 or norepinephrine > 0.1:
-            score += 4
 
-        # Renal
-        if creatinine < 1.2 and urine_output_ml_per_day >= 500:
-            score += 0
-        elif creatinine < 2.0:
-            score += 1
-        elif creatinine < 3.5:
-            score += 2
-        elif creatinine < 5.0 or urine_output_ml_per_day < 500:
-            score += 3
-        else:
+        # Renal: creatinine or urine output, whichever scores higher
+        if creatinine >= 5.0 or urine_output_ml_per_day < 200:
             score += 4
+        elif creatinine >= 3.5 or urine_output_ml_per_day < 500:
+            score += 3
+        elif creatinine >= 2.0:
+            score += 2
+        elif creatinine >= 1.2:
+            score += 1
 
         return score
     except Exception as e:
