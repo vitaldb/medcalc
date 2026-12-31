@@ -1807,9 +1807,10 @@ def pregnancy_calculator(
     - EDC (Estimated Date of Conception) = LMP + 2 weeks (adjusted for cycle length)
     - EDD (Estimated Due Date) = LMP + 40 weeks (adjusted for cycle length)
     
-    For non-28 day cycles:
-    - Adjustment = (cycle_length - 28) days
+    For non-28 day cycles (LMP and conception methods):
+    - Adjustment = (cycle_length - 28) days, negative for cycles shorter than 28 days
     - EDD = LMP + 40 weeks + Adjustment
+    The ultrasound method uses the measured gestational age, so cycle length does not change its dates.
     """
     from datetime import datetime, timedelta
     
@@ -1828,7 +1829,7 @@ def pregnancy_calculator(
         lmp_date = input_date
         
         # Calculate conception date (LMP + ~2 weeks, adjusted for cycle length)
-        cycle_adjustment = (cycle_length - 28) if cycle_length > 28 else 0
+        cycle_adjustment = cycle_length - 28
         conception_offset = 14 + cycle_adjustment
         conception_date = lmp_date + timedelta(days=conception_offset)
         
@@ -1840,7 +1841,7 @@ def pregnancy_calculator(
         conception_date = input_date
         
         # Calculate LMP date (conception - ~2 weeks)
-        cycle_adjustment = (cycle_length - 28) if cycle_length > 28 else 0
+        cycle_adjustment = cycle_length - 28
         lmp_date = conception_date - timedelta(days=14 + cycle_adjustment)
         
         # Calculate due date (conception + 38 weeks)
@@ -1856,10 +1857,10 @@ def pregnancy_calculator(
         lmp_date = input_date - timedelta(days=ga_days_total)
         
         # Calculate conception date (LMP + ~2 weeks)
-        cycle_adjustment = (cycle_length - 28) if cycle_length > 28 else 0
+        cycle_adjustment = 0  # the measured gestational age already reflects the actual cycle
         conception_date = lmp_date + timedelta(days=14 + cycle_adjustment)
         
-        # Calculate due date (LMP + 40 weeks, adjusted for cycle length)
+        # Calculate due date (LMP + 40 weeks)
         due_date = lmp_date + timedelta(days=280 + cycle_adjustment)
     
     # Calculate current gestational age
