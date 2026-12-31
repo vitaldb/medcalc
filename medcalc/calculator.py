@@ -2679,7 +2679,7 @@ def centor_score_modified(
     """
     try:
         # Calculate total Modified Centor/McIsaac score
-        if age<14:
+        if age < 15:
             age_group = 1
         elif age<=44:
             age_group = 0
@@ -3065,29 +3065,25 @@ def sofa_score(
         else:
             score += 4
 
-        # Cardiovascular
-        if map_mmHg >= 70 and dopamine == 0 and epinephrine == 0 and norepinephrine == 0 and not dobutamine:
-            score += 0
+        # Cardiovascular: the highest category that applies
+        if dopamine > 15 or epinephrine > 0.1 or norepinephrine > 0.1:
+            score += 4
+        elif dopamine > 5 or epinephrine > 0 or norepinephrine > 0:
+            score += 3
+        elif dopamine > 0 or dobutamine:
+            score += 2
         elif map_mmHg < 70:
             score += 1
-        elif dopamine <= 5 or dobutamine:
-            score += 2
-        elif dopamine > 5 or epinephrine <= 0.1 or norepinephrine <= 0.1:
-            score += 3
-        elif dopamine > 15 or epinephrine > 0.1 or norepinephrine > 0.1:
-            score += 4
 
-        # Renal
-        if creatinine < 1.2 and urine_output_ml_per_day >= 500:
-            score += 0
-        elif creatinine < 2.0:
-            score += 1
-        elif creatinine < 3.5:
-            score += 2
-        elif creatinine < 5.0 or urine_output_ml_per_day < 500:
-            score += 3
-        else:
+        # Renal: creatinine or urine output, whichever scores higher
+        if creatinine >= 5.0 or urine_output_ml_per_day < 200:
             score += 4
+        elif creatinine >= 3.5 or urine_output_ml_per_day < 500:
+            score += 3
+        elif creatinine >= 2.0:
+            score += 2
+        elif creatinine >= 1.2:
+            score += 1
 
         return score
     except Exception as e:
@@ -3400,6 +3396,7 @@ def framingham_risk_score(
                 "smoker": 13.07543,
                 "ln_age_ln_total_chol": -5.060998,
                 "ln_age_smoker": -2.996945,
+                "ln_age_ln_age": 0,  # only the men's equation has this term
                 "intercept": -146.5933061
             }
         }
@@ -3408,11 +3405,12 @@ def framingham_risk_score(
 
         
         # Validate gender input
-        if gender.lower() not in coefficients:
+        gender = gender.lower()
+        if gender not in coefficients:
             raise ValueError("Invalid gender. Please enter 'male' or 'female'.")
         
         # Select appropriate coefficients based on gender
-        coeff = coefficients[gender.lower()]
+        coeff = coefficients[gender]
         
         # Transform variables using logarithms
         ln_age = math.log(age)
@@ -4131,9 +4129,9 @@ def psi_port_score(
         # Age: 
         total_score += age
 
-        # Sex: Female gets +10, Male gets +0
-        if sex == "Female":
-            total_score += 10
+        # Sex: Female gets -10, Male gets +0
+        if sex.lower() == "female":
+            total_score -= 10
 
         # Nursing home resident: Yes +10, No +0
         if nursing_home_resident:
@@ -4645,7 +4643,7 @@ def news2_score(
                 scores['spo2'] = 0
             elif spo2 >= 93 and not supplemental_o2:
                 scores['spo2'] = 0
-            elif spo2 <= 94 and supplemental_o2: scores['spo2'] = 2
+            elif spo2 <= 94 and supplemental_o2: scores['spo2'] = 1
             elif spo2 <= 96 and supplemental_o2: scores['spo2'] = 2
             else: scores['spo2'] = 3  # >=97 on O2
         else:
