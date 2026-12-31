@@ -4130,7 +4130,7 @@ def psi_port_score(
         total_score += age
 
         # Sex: Female gets -10, Male gets +0
-        if sex == "Female":
+        if sex.lower() == "female":
             total_score -= 10
 
         # Nursing home resident: Yes +10, No +0
