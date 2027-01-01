@@ -4949,7 +4949,7 @@ def apache2_score(
     heart_rate: int,
     respiratory_rate: int,
     fio2: float,
-    pao2: float = 0,
+    pao2: float = 90,
     aa_gradient_val: float = 0,
     arterial_ph: float = 7.4,
     sodium: float = 140,
