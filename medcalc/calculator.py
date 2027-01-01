@@ -5292,13 +5292,19 @@ def anion_gap_delta_delta(sodium: float, chloride: float, bicarbonate: float) ->
         delta_ag = ag - 12
         delta_hco3 = 24 - bicarbonate
 
-        if delta_hco3 == 0:
+        if delta_hco3 <= 0:
+            # HCO3 has not fallen, so the ratio has no meaning. Delta AG + HCO3 above
+            # the normal range (22-29) means that a metabolic alkalosis is present too.
+            if delta_ag > 0 and bicarbonate + delta_ag > 29:
+                interp = "High AG metabolic acidosis + metabolic alkalosis"
+            else:
+                interp = "HCO3 is 24 or above, delta-delta ratio not applicable"
             return {
                 'anion_gap': round(ag, 1),
                 'delta_ag': round(delta_ag, 1),
-                'delta_hco3': 0,
+                'delta_hco3': round(delta_hco3, 1),
                 'delta_ratio': None,
-                'interpretation': 'HCO3 is normal (24), delta-delta ratio not applicable'
+                'interpretation': interp
             }
 
         delta_ratio = delta_ag / delta_hco3
