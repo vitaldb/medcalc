@@ -381,8 +381,8 @@ def find_height_parameters(age_months, sex):
     dict 또는 None
         해당 연령대의 LMS 파라미터 (없으면 None)
     """
-    # CDC 신장 데이터
-    if age_months <= 36:
+    # CDC 신장 데이터 (누운키 표는 35.5개월에서 끝나므로 36개월부터는 선키 표를 사용)
+    if age_months < 36:
         ref_data = CDC_LENGTH_DATA[sex]
     else:
         ref_data = CDC_STATURE_DATA[sex]
