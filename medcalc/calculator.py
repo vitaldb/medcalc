@@ -4289,7 +4289,7 @@ def serum_osmolarity(
     except Exception as e:
         return {'error': str(e)}
 
-mcp.tool()
+@mcp.tool()
 def padua_vte_prediction_score(
     active_cancer: bool,            # Active cancer (Yes = True, No = False)
     previous_vte: bool,             # Previous VTE (Yes = True, No = False)

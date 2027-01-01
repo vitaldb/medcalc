@@ -1,6 +1,6 @@
 # MedCalc MCP Server
 
-A comprehensive medical calculation MCP (Model Context Protocol) server providing 59 clinical tools for healthcare professionals and AI assistants.
+A comprehensive medical calculation MCP (Model Context Protocol) server providing 64 clinical tools for healthcare professionals and AI assistants.
 
 ## Installation
 
@@ -31,7 +31,7 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-## Available Tools (59)
+## Available Tools (64)
 
 ### Renal Function
 | Tool | Description |
@@ -92,6 +92,7 @@ Add to your `claude_desktop_config.json`:
 |------|-------------|
 | `wells_pe_criteria` | Wells' criteria for PE |
 | `wells_dvt_criteria` | Wells' criteria for DVT |
+| `padua_vte_prediction_score` | Padua VTE risk in medical inpatients |
 | `perc_rule` | PERC rule for PE exclusion |
 | `ariscat_score` | ARISCAT postoperative pulmonary complications |
 | `curb65_score` | CURB-65 for pneumonia severity |
