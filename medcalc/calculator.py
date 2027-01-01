@@ -3661,16 +3661,18 @@ def sepsis_criteria(
     if sirs_count < 2:
         return "No SIRS"
 
+    # Sepsis and everything above it require an infection
+    if not suspected_infection:
+        return "SIRS"
+
     if multi_organ_failure:
         return "MODS"
     if fluid_resistant_hypotension:
         return "Septic Shock"
     if organ_dysfunction:
         return "Severe Sepsis"
-    if suspected_infection:
-        return "Sepsis"
 
-    return "SIRS"
+    return "Sepsis"
 
 @mcp.tool()
 def fractional_excretion_of_sodium(
