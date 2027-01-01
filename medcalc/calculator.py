@@ -381,8 +381,8 @@ def find_height_parameters(age_months, sex):
     dict 또는 None
         해당 연령대의 LMS 파라미터 (없으면 None)
     """
-    # CDC 신장 데이터
-    if age_months <= 36:
+    # CDC 신장 데이터 (누운키 표는 35.5개월에서 끝나므로 36개월부터는 선키 표를 사용)
+    if age_months < 36:
         ref_data = CDC_LENGTH_DATA[sex]
     else:
         ref_data = CDC_STATURE_DATA[sex]
@@ -3661,16 +3661,18 @@ def sepsis_criteria(
     if sirs_count < 2:
         return "No SIRS"
 
+    # Sepsis and everything above it require an infection
+    if not suspected_infection:
+        return "SIRS"
+
     if multi_organ_failure:
         return "MODS"
     if fluid_resistant_hypotension:
         return "Septic Shock"
     if organ_dysfunction:
         return "Severe Sepsis"
-    if suspected_infection:
-        return "Sepsis"
 
-    return "SIRS"
+    return "Sepsis"
 
 @mcp.tool()
 def fractional_excretion_of_sodium(
@@ -4947,7 +4949,7 @@ def apache2_score(
     heart_rate: int,
     respiratory_rate: int,
     fio2: float,
-    pao2: float = 0,
+    pao2: float = 90,
     aa_gradient_val: float = 0,
     arterial_ph: float = 7.4,
     sodium: float = 140,
@@ -5292,13 +5294,19 @@ def anion_gap_delta_delta(sodium: float, chloride: float, bicarbonate: float) ->
         delta_ag = ag - 12
         delta_hco3 = 24 - bicarbonate
 
-        if delta_hco3 == 0:
+        if delta_hco3 <= 0:
+            # HCO3 has not fallen, so the ratio has no meaning. Delta AG + HCO3 above
+            # the normal range (22-29) means that a metabolic alkalosis is present too.
+            if delta_ag > 0 and bicarbonate + delta_ag > 29:
+                interp = "High AG metabolic acidosis + metabolic alkalosis"
+            else:
+                interp = "HCO3 is 24 or above, delta-delta ratio not applicable"
             return {
                 'anion_gap': round(ag, 1),
                 'delta_ag': round(delta_ag, 1),
-                'delta_hco3': 0,
+                'delta_hco3': round(delta_hco3, 1),
                 'delta_ratio': None,
-                'interpretation': 'HCO3 is normal (24), delta-delta ratio not applicable'
+                'interpretation': interp
             }
 
         delta_ratio = delta_ag / delta_hco3

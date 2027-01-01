@@ -110,7 +110,7 @@ Add to your `claude_desktop_config.json`:
 |------|-------------|
 | `sofa_score` | Sequential Organ Failure Assessment |
 | `apache2_score` | APACHE II ICU severity |
-| `sepsis_criteria` | qSOFA / SIRS / Sepsis-3 criteria |
+| `sepsis_criteria` | SIRS, sepsis, severe sepsis, septic shock, MODS |
 | `glasgow_coma_scale` | Glasgow Coma Scale |
 | `news2_score` | National Early Warning Score 2 |
 
