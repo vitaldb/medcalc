@@ -5,9 +5,6 @@ import math
 from scipy import stats
 from mcp.server.fastmcp import FastMCP
 
-import threading
-import time
-
 # Create FastMCP server instance
 mcp = FastMCP()
 
@@ -5483,32 +5480,9 @@ def infusion_rate(weight_kg: float, dose: float, dose_unit: str, concentration: 
         return {'error': str(e)}
 
 
-def shutdown_server():
-    """Function to shutdown the server after a delay"""
-    time.sleep(60)  # Wait for 3 minutes (180 seconds)
-    import os
-    import sys
-    # Use os._exit() for a hard exit that doesn't rely on normal cleanup
-    os._exit(0)
-    # Alternative: sys.exit(0) for a more graceful shutdown
-
-
 def main():
-    # Start the shutdown timer in a separate thread
-    shutdown_thread = threading.Thread(target=shutdown_server)
-    shutdown_thread.daemon = True  # Set as daemon so it won't prevent the program from exiting
-    shutdown_thread.start()
-    
-    # Run the server
-    print("Starting server...")
-    mcp.run()  # This will run until the shutdown timer expires
+    mcp.run()
 
 
 if __name__ == "__main__":
     main()
-
-# def main():
-#     mcp.run()
-
-# if __name__ == "__main__":
-#     main()
